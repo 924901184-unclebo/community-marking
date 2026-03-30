@@ -10,7 +10,6 @@ interface PublicSearchBarProps {
 }
 
 export default function PublicSearchBar({ communities, onSearch, onSelect }: PublicSearchBarProps) {
-  const [options, setOptions] = useState<{ value: string; label: string; data: Community }[]>([]);
   const [searchValue, setSearchValue] = useState('');
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -20,7 +19,6 @@ export default function PublicSearchBar({ communities, onSearch, onSelect }: Pub
       if (timerRef.current) clearTimeout(timerRef.current);
 
       if (!value.trim()) {
-        setOptions([]);
         onSearch('');
         return;
       }
@@ -48,7 +46,6 @@ export default function PublicSearchBar({ communities, onSearch, onSelect }: Pub
         onSelect(community);
       }
       setSearchValue('');
-      setOptions([]);
     },
     [communities, onSelect]
   );
